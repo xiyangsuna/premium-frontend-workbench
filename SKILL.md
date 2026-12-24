@@ -1,12 +1,22 @@
 ---
 name: premium-frontend-workbench
-description: Build premium (精品) data-workbench / dashboard frontends — white-background audit-ledger style, single accent, 8px spacing, KPI formulas visible, evidence-traceable detail. Use when building or redoing admin consoles, analytics dashboards, inspection/task workbenches, or when user says frontend looks cheap/粗制滥造 and wants 精品 quality. Stack: React+Vite+TypeScript, Tailwind, shadcn/ui+Radix, Lucide, TanStack Query/Table, Recharts.
+description: "精品数据工作台前端：Build premium (精品) data-workbench / dashboard / admin-console frontends — white-background audit-ledger style, single accent, 8px spacing, five-level type scale, KPI formulas with visible numerator/denominator, status triple (text+icon+color), evidence-traceable detail, screenshot-gated acceptance. Use when building or redoing 数据工作台/看板/管理后台/巡检台账/异常中心, KPI+筛选+表格+详情页面, or when user says frontend 太垃圾/粗制滥造/不高级 and wants 精品 quality. Do not use for pure backend, marketing landing pages, or native mobile apps. Stack: React+Vite+TypeScript, Tailwind CSS v4, shadcn/ui+Radix, Lucide, TanStack Query/Table, Recharts. Pairs with frontend-design (aesthetics) and ui-ux-pro-max (density/status/a11y)."
 ---
 
 # Premium Frontend Workbench（精品数据工作台前端）
 
 把数据工作台做成精品，不是堆特效，是**层级、间距、一致性、口径可见、证据可追**。
 对标：Linear 的秩序、Stripe 的数字排版、Vercel 的克制。先读 `frontend-design`（审美方向）与 `ui-ux-pro-max`（数据密度/状态/无障碍），本 skill 是两者落到工作台的执行标准。
+
+## 工作流（按序执行）
+
+1. **信息架构先行**：先定 App Shell、总览 KPI 台账带、筛选+列表、详情分段、异常中心，再写样式；KPI 公式/分母先与数据口径对齐。
+2. **Design token**：颜色/字号/间距/圆角/边框/阴影进 `:root` 变量（起步值见 `references/checklist.md`）。
+3. **组件**：shadcn/ui 源码进仓 + Radix 原语，四态齐全；Lucide 统一图标。
+4. **数据与表格**：TanStack Query 缓存/失效，TanStack Table 列定义/排序/服务端分页。
+5. **图表**：只做解释口径的三类图，标题/单位/分母/tooltip 齐，lazy 拆包。
+6. **状态呈现**：加载骨架屏、空状态给方向、失败可重试、异常原因+下一步、无裸 JSON。
+7. **截图验收**：01 总览 / 02 列表 / 03 详情证据 / 04 异常中心逐张自查（见验收节），先给用户 verdict 再集成/推送。
 
 ## 铁律（违反即粗制滥造）
 
